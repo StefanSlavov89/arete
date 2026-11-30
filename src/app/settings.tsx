@@ -34,6 +34,8 @@ export default function SettingsScreen() {
         <View style={row}>
           <Text style={[styles.label, { color: t.text }]}>Daily notification</Text>
           <Switch
+            testID="settings-notifications-switch"
+            accessibilityLabel="Daily notification"
             value={settings.enabled}
             onValueChange={(enabled) => updateSettings({ enabled })}
             trackColor={{ true: t.accent }}
@@ -51,7 +53,12 @@ export default function SettingsScreen() {
             />
           )}
           {Platform.OS === 'android' && (
-            <Pressable onPress={() => setShowAndroidPicker(true)} hitSlop={8}>
+            <Pressable
+              onPress={() => setShowAndroidPicker(true)}
+              hitSlop={8}
+              testID="settings-time-button"
+              accessibilityRole="button"
+            >
               <Text style={[styles.value, { color: t.accent }]}>{formatTime(time)}</Text>
             </Pressable>
           )}
@@ -68,17 +75,22 @@ export default function SettingsScreen() {
 
         <StatusLine />
 
-        <Pressable onPress={onTest} style={[styles.button, { borderColor: t.accent }]}>
+        <Pressable
+          testID="settings-test-button"
+          accessibilityRole="button"
+          onPress={onTest}
+          style={[styles.button, { borderColor: t.accent }]}
+        >
           <Text style={[styles.buttonText, { color: t.accent }]}>Send a test notification</Text>
         </Pressable>
         {testState === 'sent' && (
-          <Text style={{ color: t.muted, textAlign: 'center' }}>Arriving in ~3 seconds. Lock your phone to see it.</Text>
+          <Text testID="settings-test-result" style={{ color: t.muted, textAlign: 'center' }}>Arriving in ~3 seconds. Lock your phone to see it.</Text>
         )}
         {testState === 'blocked' && (
-          <Text style={{ color: t.danger, textAlign: 'center' }}>Notifications are not allowed for Arete.</Text>
+          <Text testID="settings-test-result" style={{ color: t.danger, textAlign: 'center' }}>Notifications are not allowed for Arete.</Text>
         )}
         {testState === 'error' && (
-          <Text style={{ color: t.danger, textAlign: 'center' }}>
+          <Text testID="settings-test-result" style={{ color: t.danger, textAlign: 'center' }}>
             Something went wrong sending the test. Check the terminal for details.
           </Text>
         )}
@@ -91,20 +103,20 @@ function StatusLine() {
   const t = useTheme();
   const { schedule, settings } = useArete();
 
-  if (!schedule) return <Text style={{ color: t.muted }}>Scheduling…</Text>;
+  if (!schedule) return <Text testID="settings-status" style={{ color: t.muted }}>Scheduling…</Text>;
   if (schedule.permission === 'unsupported')
-    return <Text style={{ color: t.muted }}>Notifications only work on a phone, not in the browser preview.</Text>;
+    return <Text testID="settings-status" style={{ color: t.muted }}>Notifications only work on a phone, not in the browser preview.</Text>;
   if (schedule.permission === 'denied')
     return (
-      <Pressable onPress={() => Linking.openSettings()}>
-        <Text style={{ color: t.danger }}>
+      <Pressable testID="settings-open-system-settings" accessibilityRole="button" onPress={() => Linking.openSettings()}>
+        <Text testID="settings-status" style={{ color: t.danger }}>
           Notifications are blocked. Tap to open system settings and allow them for Arete.
         </Text>
       </Pressable>
     );
-  if (!settings.enabled) return <Text style={{ color: t.muted }}>Daily notifications are off.</Text>;
+  if (!settings.enabled) return <Text testID="settings-status" style={{ color: t.muted }}>Daily notifications are off.</Text>;
   return (
-    <Text style={{ color: t.muted }}>
+    <Text testID="settings-status" style={{ color: t.muted }}>
       {schedule.count} days scheduled ahead
       {schedule.next ? ` · next ${schedule.next.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} at ${formatTime(schedule.next)}` : ''}
       . Opening the app keeps the queue topped up.
