@@ -16,24 +16,24 @@ export default function TodayScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.bg }} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.eyebrow, { color: t.muted }]}>{dateLabel}</Text>
-        <Text style={[styles.day, { color: t.text }]}>Day {info.day}</Text>
-        <Text style={[styles.sub, { color: t.muted }]}>
+        <Text testID="today-date" style={[styles.eyebrow, { color: t.muted }]}>{dateLabel}</Text>
+        <Text testID="today-day-number" style={[styles.day, { color: t.text }]}>Day {info.day}</Text>
+        <Text testID="today-days-left" style={[styles.sub, { color: t.muted }]}>
           of {info.year} · {daysLeftLine(info)}
         </Text>
 
         <View style={styles.progressRow}>
           <View style={[styles.track, { backgroundColor: t.track }]}>
-            <View style={[styles.fill, { backgroundColor: t.accent, width: `${info.progress * 100}%` }]} />
+          <View style={[styles.fill, { backgroundColor: t.accent, width: `${info.progress * 100}%` }]} />
           </View>
-          <Text style={[styles.pct, { color: t.muted }]}>{Math.round(info.progress * 100)}%</Text>
+          <Text testID="today-progress-percent" style={[styles.pct, { color: t.muted }]}>{Math.round(info.progress * 100)}%</Text>
         </View>
 
         <YearDots info={info} t={t} />
 
         <View style={[styles.card, { backgroundColor: t.card, borderColor: t.border }]}>
-          <Text style={[styles.quote, { color: t.text }]}>“{quote.text}”</Text>
-          <Text style={[styles.author, { color: t.muted }]}>— {attribution(quote)}</Text>
+          <Text testID="today-quote-text" style={[styles.quote, { color: t.text }]}>“{quote.text}”</Text>
+          <Text testID="today-quote-author" style={[styles.author, { color: t.muted }]}>— {attribution(quote)}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -43,7 +43,7 @@ export default function TodayScreen() {
 /** One dot per day of the year: lived, today, still ahead. */
 const YearDots = memo(function YearDots({ info, t }: { info: DayInfo; t: Theme }) {
   return (
-    <View style={styles.dots} accessibilityLabel={`${info.day} of ${info.total} days lived this year`}>
+    <View testID="today-year-dots" style={styles.dots} accessibilityLabel={`${info.day} of ${info.total} days lived this year`}>
       {Array.from({ length: info.total }, (_, i) => {
         const d = i + 1;
         const bg = d === info.day ? t.accent : d < info.day ? t.dotPast : t.dotFuture;

@@ -40,6 +40,7 @@ export default function QuotesScreen() {
           </Text>
 
           <TextInput
+            testID="quotes-input-text"
             style={[input, styles.multiline]}
             placeholder="Quote or personal reminder"
             placeholderTextColor={t.muted}
@@ -48,6 +49,7 @@ export default function QuotesScreen() {
             multiline
           />
           <TextInput
+            testID="quotes-input-author"
             style={input}
             placeholder="Author (optional)"
             placeholderTextColor={t.muted}
@@ -56,6 +58,9 @@ export default function QuotesScreen() {
             onSubmitEditing={onAdd}
           />
           <Pressable
+            testID="quotes-add-button"
+            accessibilityRole="button"
+            accessibilityState={{ disabled: !canAdd }}
             onPress={onAdd}
             disabled={!canAdd}
             style={[styles.button, { backgroundColor: t.accent, opacity: canAdd ? 1 : 0.4 }]}
@@ -64,15 +69,21 @@ export default function QuotesScreen() {
           </Pressable>
 
           {userQuotes.length === 0 ? (
-            <Text style={[styles.empty, { color: t.muted }]}>No quotes of your own yet.</Text>
+            <Text testID="quotes-empty" style={[styles.empty, { color: t.muted }]}>No quotes of your own yet.</Text>
           ) : (
             userQuotes.map((q) => (
-              <View key={q.id} style={[styles.item, { backgroundColor: t.card, borderColor: t.border }]}>
+              <View testID="quotes-user-item" key={q.id} style={[styles.item, { backgroundColor: t.card, borderColor: t.border }]}>
                 <View style={{ flex: 1, gap: 4 }}>
-                  <Text style={{ color: t.text, fontSize: 16 }}>“{q.text}”</Text>
-                  <Text style={{ color: t.muted }}>— {attribution(q)}</Text>
+                  <Text testID="quotes-user-item-text" style={{ color: t.text, fontSize: 16 }}>“{q.text}”</Text>
+                  <Text testID="quotes-user-item-author" style={{ color: t.muted }}>— {attribution(q)}</Text>
                 </View>
-                <Pressable onPress={() => removeQuote(q.id)} hitSlop={8} accessibilityLabel="Remove quote">
+                <Pressable
+                  testID="quotes-user-item-remove"
+                  onPress={() => removeQuote(q.id)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Remove quote"
+                >
                   <Text style={{ color: t.danger, fontWeight: '600' }}>Remove</Text>
                 </Pressable>
               </View>

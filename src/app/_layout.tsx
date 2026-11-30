@@ -31,9 +31,33 @@ export default function RootLayout() {
           sceneStyle: { backgroundColor: t.bg },
         }}
       >
-        <Tabs.Screen name="index" options={{ title: 'Today', tabBarIcon: icon('sunny-outline') }} />
-        <Tabs.Screen name="quotes" options={{ title: 'My quotes', tabBarIcon: icon('book-outline') }} />
-        <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: icon('settings-outline') }} />
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: 'Today',
+            tabBarIcon: icon('sunny-outline'),
+            tabBarButtonTestID: 'tab-today',
+            tabBarAccessibilityLabel: 'Today',
+          }}
+        />
+        <Tabs.Screen
+          name="quotes"
+          options={{
+            title: 'My quotes',
+            tabBarIcon: icon('book-outline'),
+            tabBarButtonTestID: 'tab-quotes',
+            tabBarAccessibilityLabel: 'My quotes',
+          }}
+        />
+        <Tabs.Screen
+          name="settings"
+          options={{
+            title: 'Settings',
+            tabBarIcon: icon('settings-outline'),
+            tabBarButtonTestID: 'tab-settings',
+            tabBarAccessibilityLabel: 'Settings',
+          }}
+        />
       </Tabs>
     </AreteProvider>
   );
